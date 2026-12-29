@@ -1,35 +1,29 @@
-# Counter
+# Counter — a locked-session tally counter PWA
 
-A mobile-first, installable tally counter PWA. Nothing is visible until you enter — then count up/down, save laps, run a stopwatch, and exit back to a locked start screen with your session auto-saved.
+A mobile-first counting app: one locked session at a time, with a stopwatch, laps,
+and local history. Built with React 19 + TypeScript + Vite + Tailwind CSS + shadcn/ui.
 
 ## Features
 
-- **Locked start screen** — the counter, timer, and laps stay hidden until you tap *Enter counter*; *Exit* returns to the locked screen and silently saves the session
-- **Count up / down** with configurable step (1 / 5 / 10), start value, tick sound, and haptic feedback
-- **Two-tap reset** — first tap arms, second tap within 3 s confirms, so counts are never lost accidentally
-- **Laps** — flag button saves the current count with elapsed time and wall-clock timestamp; laps are individually deletable
-- **Drift-free stopwatch** — timestamp-driven (not interval counting), so it stays accurate when the tab is backgrounded; each lap stores its own elapsed time
-- **Session history** — every exit auto-saves final count, laps, and timer total; expandable per session, deletable per entry
-- **Settings** — step size, start value, show/hide timer, tick sound, vibration, dark mode
-- **PWA** — installable with offline support; service worker is network-first for the app shell so new deployments take effect immediately
+- **Locked sessions** — the app shows nothing until you enter; exiting saves the session and wipes the screen
+- **Count** — increment/decrement with a configurable step (1 / 5 / 10), big tap-friendly controls
+- **Stopwatch** — starts with the session, drift-free timestamp math, pause/reset
+- **Laps** — capture count + elapsed time per lap, review them inside each saved session
+- **History** — sessions persist in `localStorage` (last 200), expandable per-session laps, delete one or clear all
+- **Settings** — start value, timer visibility, sound, haptics, dark mode; all persisted
+- **PWA** — installable, offline-capable service worker
+- **Responsive** — mobile-first, adapts to desktop
 
-## Tech stack
-
-React 19 · TypeScript · Vite · Tailwind CSS · shadcn/ui (Switch, Label) · vite-plugin-pwa · lucide-react
-
-## Run locally
+## Develop
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-```
-
-```bash
+npm run dev        # local dev server
 npm run build      # production build in dist/
 npm run preview    # serve the production build
 ```
 
-The `prebuild` script decodes the base64-encoded PWA icon sources in `icons-src/` into `public/icons/` (icons are stored as base64 text so they survive text-only transports).
+The `prebuild` script generates the PWA icons into `public/icons/` procedurally (coral disc + "1+" glyph) — pure Node with no dependencies, so the repo contains no binary assets.
 
 ## Data & privacy
 
@@ -37,30 +31,34 @@ All data (sessions, settings) lives in the browser's `localStorage` on your devi
 
 ## Deploy
 
-Any static host works — the build output is plain `dist/`:
+Static build — deploy `dist/` anywhere (Vercel, Netlify, GitHub Pages, any static host):
 
-- **Vercel**: import the repo, framework preset *Vite* is auto-detected, build command `npm run build`, output directory `dist`
-- **Netlify / Cloudflare Pages / GitHub Pages**: same build command and output directory
+```bash
+npm run build
+```
 
-## Project structure
+Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
+
+## Structure
 
 ```
 src/
-  App.tsx                  screen state machine (lock / counter / history / settings)
+  App.tsx                screen state machine (lock / counter / history / settings)
+  main.tsx               entry
+  index.css              theme tokens (coral + cream), keyframes
   components/
-    LockScreen.tsx         locked entry screen
-    CounterScreen.tsx      counting workspace
-    HistoryScreen.tsx      saved sessions
-    SettingsScreen.tsx     step, start value, sound, haptics, theme
-    ui/                    shadcn/ui components actually used (switch, label)
+    CounterScreen.tsx    main counting workspace
+    LockScreen.tsx       locked entry screen
+    HistoryScreen.tsx    saved sessions + laps
+    SettingsScreen.tsx   step, start value, toggles
+    ui/                  shadcn/ui components in use
   hooks/
-    useCounterSession.ts   counting + timestamp-driven timer logic
+    useCounterSession.ts count / timer / laps logic
   lib/
-    storage.ts             localStorage persistence
-    utils.ts               cn()
+    storage.ts           localStorage persistence
+    utils.ts             cn()
   types/
-    counter.ts             Session, Lap, Settings types
+    counter.ts           Session, Lap, Settings types
 scripts/
-  generate-icons.mjs       decodes icons-src/*.b64 into public/icons/
-icons-src/                 base64-encoded PWA icons
+  generate-icons.mjs       generates the PWA icons into public/icons/ (pure Node, no deps)
 ```
