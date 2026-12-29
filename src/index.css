@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* primitive — warm cream ground, coral action, ink text */
+    --cream: 48 24% 96%;            /* #f7f6f2 warm paper */
+    --cream-deep: 46 16% 92%;       /* recessed surface */
+    --coral: 11 93% 56%;            /* #f74c25 action coral */
+    --coral-deep: 11 85% 48%;       /* pressed coral */
+    --ink: 260 10% 8%;              /* warm near-black */
+    --ink-soft: 255 5% 38%;         /* secondary text */
+    --line: 45 10% 86%;             /* hairline */
+    --paper-card: 0 0% 100%;
+
+    /* semantic */
+    --background: var(--cream);
+    --foreground: var(--ink);
+    --card: var(--paper-card);
+    --card-foreground: var(--ink);
+    --popover: var(--paper-card);
+    --popover-foreground: var(--ink);
+    --primary: var(--coral);
+    --primary-foreground: 1.0 0 0;
+    --secondary: var(--cream-deep);
+    --secondary-foreground: var(--ink);
+    --muted: var(--cream-deep);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--coral);
+    --accent-foreground: 1.0 0 0;
+    --destructive: 0 55% 22%;
+    --destructive-foreground: 1.0 0 0;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--coral);
+    --radius: 1.5rem;
+    --sidebar-background: var(--cream);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--coral);
+    --sidebar-primary-foreground: 1.0 0 0;
+    --sidebar-accent: var(--cream-deep);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--coral);
+  }
+
+  .dark {
+    --cream: 0 0% 17%;                  /* charcoal #2b2b2b */
+    --cream-deep: 0 0% 22%;
+    --ink: 0 0% 98%;
+    --ink-soft: 0 0% 64%;
+    --line: 0 0% 32%;
+    --paper-card: 0 0% 21%;
+    --background: 0 0% 17%;             /* charcoal #2b2b2b */
+    --foreground: 0 0% 98%;
+    --card: 0 0% 21%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 21%;
+    --popover-foreground: 0 0% 98%;
+    --primary: var(--coral);
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 22%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 22%;
+    --muted-foreground: 0 0% 64%;
+    --accent: var(--coral);
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 32%;
+    --input: 0 0% 32%;
+    --ring: var(--coral);
+    --sidebar-background: 0 0% 17%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: var(--coral);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 22%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 32%;
+    --sidebar-ring: var(--coral);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+    overscroll-behavior: none;
+  }
+  /* display numerals: tabular, no font switching between weights */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* count tick — scale pop synced with haptic */
+@keyframes tick-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.tick-pop {
+  animation: tick-pop 160ms ease-out;
+}
+
+/* armed reset flash */
+@keyframes arm-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.arm-pulse {
+  animation: arm-pulse 0.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick-pop, .arm-pulse {
+    animation: none;
+  }
+}
